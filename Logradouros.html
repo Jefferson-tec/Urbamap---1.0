@@ -1,0 +1,165 @@
+<!DOCTYPE HTML>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Urbanomap — Denúncias Anônimas</title>
+   <link rel="stylesheet" href="Logradouros.css" />
+ </head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C9.243 2 7 4.243 7 7c0 4.5 5 11 5 11s5-6.5 5-11c0-2.757-2.243-5-5-5z" stroke="var(--accent-dark)" stroke-width="1.5" fill="var(--accent)"/></svg>
+        </div>
+        <div>
+          <h1 class="app-title">Urbanomap</h1>
+          <div class="muted">Denúncias anônimas de problemas em logradouros</div>
+        </div>
+      </div>
+      <nav>
+        <button class="btn ghost" id="open-faq">Sobre / FAQ</button>
+        <button class="btn" id="start-complaint">Fazer Denúncia</button>
+      </nav>
+	 
+    </header>
+
+    <main id="screen-home" class="fade-in">
+      <section class="hero">
+        <div class="hero-card">
+          <h2>Viu um problema na sua rua? Faça a denúncia anônima</h2>
+          <p class="lead">Buracos, lixo acumulado, iluminação ruim — registre rapidamente e ajude a transformar sua cidade. Anônimo, sem cadastro.</p>
+
+          <div class="cta-row">
+            <button class="btn" id="cta-report">Fazer Denúncia</button>
+            <button class="btn ghost" id="cta-how">Como funciona?</button>
+          </div>
+
+          <div class="how">
+            <div class="highlights">
+              <div class="feature"><strong>Anonimato</strong><p>Não pedimos dados pessoais.</p></div>
+              <div class="feature"><strong>Rastreamento</strong><p>Receba um código da denúncia para acompanhar.</p></div>
+              <div class="feature"><strong>Rápido</strong><p>Envio com foto e localização opcional.</p></div>
+            </div>
+          </div>
+
+          <div class="grid" style="margin-top:18px">
+            <div class="card">
+              <strong>Como funciona?</strong>
+              <p class="muted">Você descreve o problema, envia foto opcional e escolhe se compartilha localização.</p>
+            </div>
+            <div class="card">
+              <strong>Quem recebe?</strong>
+              <p class="muted">Encaminhamos para a equipe responsável do seu município.</p>
+            </div>
+            <div class="card">
+              <strong>Tempo</strong>
+              <p class="muted">O tempo de solução depende da prefeitura.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:12px;align-items:center">
+          <div style="width:100%;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(16,24,40,0.06)">
+            <img src="C:\Users\everl\OneDrive\Imagens\Fotos baixadas\478a94ca-7311-4f17-a34f-ed9fecef069a.png" alt="exemplo de mockups" style="width:100%;height:320px;object-fit:cover;display:block"/>
+          </div>
+          <div style="background:linear-gradient(90deg,var(--muted),#fff);padding:12px;border-radius:10px;width:100%;text-align:left">
+            <strong>Destaques</strong>
+            <p class="muted" style="margin:8px 0 0">Privacidade, facilidade de uso e ação — pensadas para sua comunidade.</p>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        <div>© Urbanomap — projeto de denúncias anônimas</div>
+        <div style="display:flex;gap:12px">
+          <a href="#" id="link-faq" class="muted">FAQ</a>
+          <a href="#" id="link-terms" class="muted">Termos</a>
+        </div>
+      </footer>
+    </main>
+
+    <section id="screen-form" style="display:none">
+      <div class="form-wrap fade-in">
+        <h3>Formulário de Denúncia (Anônima)</h3>
+        <p class="muted">Campos com * são obrigatórios. Você pode enviar sem fornecer dados pessoais.</p>
+        <form id="complaint-form">
+          <label for="category">Categoria *</label>
+          <select id="category" required>
+            <option value="">-- selecione --</option>
+            <option>Buraco na via</option>
+            <option>Lixo acumulado</option>
+            <option>Iluminação ruim</option>
+            <option>Árvore/obstrução</option>
+            <option>Outro</option>
+          </select>
+
+          <label for="description" style="margin-top:12px">Descrição *</label>
+          <textarea id="description" placeholder="Descreva o problema em poucas linhas" required></textarea>
+
+          <div class="row" style="margin-top:12px">
+            <div class="half">
+              <label>Localização (opcional)</label>
+              <div style="display:flex;gap:8px">
+                <input class="input" id="location-text" placeholder="Latitude, Longitude (ou use localizar)" />
+                <button type="button" class="btn ghost" id="btn-locate">Localizar</button>
+              </div>
+              <div class="muted" style="margin-top:6px">Se permitir, usaremos geolocalização do seu navegador.</div>
+            </div>
+            <div class="half">
+              <label>Foto (opcional)</label>
+              <input type="file" id="photo" accept="image/*" />
+              <div class="file-preview" id="preview"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+            <input type="checkbox" id="shareEmail" />
+            <label for="shareEmail">Enviar contato (opcional)</label>
+            <div style="flex:1;text-align:right">
+              <button type="submit" class="btn">Enviar denúncia</button>
+            </div>
+          </div>
+
+          <div class="muted" style="margin-top:10px;font-size:0.95rem">Aviso: sua denúncia será enviada de forma anônima, não exigimos dados pessoais. Consulte os <a href="#" id="terms2">termos</a>.</div>
+        </form>
+      </div>
+    </section>
+
+    <section id="screen-confirm" style="display:none">
+      <div class="form-wrap confirm fade-in">
+        <div class="check">✓</div>
+        <h3>Denúncia enviada com sucesso!</h3>
+        <p class="muted">Sua denúncia foi registrada anonimamente. Anote o código abaixo para acompanhamento.</p>
+        <div style="margin-top:12px;background:#f6f8fa;padding:12px;border-radius:8px;border:1px dashed rgba(16,24,40,0.05)"><strong id="complaint-code">#000000</strong></div>
+        <div style="margin-top:16px;display:flex;gap:12px">
+          <button class="btn" id="back-home">Voltar à Home</button>
+          <button class="btn ghost" id="new-report">Fazer outra denúncia</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-faq" style="display:none">
+      <div class="accordion">
+        <h3>Sobre / FAQ</h3>
+        <div class="acc-item">
+          <div class="acc-trigger"> <div>Como garantem o anonimato?</div> <div>+</div> </div>
+          <div class="acc-body">Não coletamos dados pessoais por padrão. Se optar por enviar contato, isso será opcional.</div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-trigger"> <div>Quem recebe as denúncias?</div> <div>+</div> </div>
+          <div class="acc-body">Encaminhamos para a equipe responsável local do município e mantemos registro para auditoria interna.</div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-trigger"> <div>Posso acompanhar?</div> <div>+</div> </div>
+          <div class="acc-body">Sim — acompanhe sua denúncia usando o código fornecido na confirmação.</div>
+        </div>
+      </div>
+    </section>
+	
+	<script src="Logradouros.js"></script>
+
+  </div>
+ </body>
+</html>

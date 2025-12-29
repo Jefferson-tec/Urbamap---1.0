@@ -1,0 +1,89 @@
+:root{
+      --accent:#e6453b;
+      --accent-dark:#202630;
+      --muted:#f5f6f8;
+      --card:#ffffff;
+      --success:#2aa653;
+      --max-width:1100px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    body {
+		margin:0;
+		background:linear-gradient(180deg,#fbfdff 0%, #f3f6f9 100%);
+		color:#111;
+		}
+		
+    .container {
+		max-width:var(--max-width);
+		margin:24px auto;padding:18px;
+		}
+
+    header{
+		display:flex;
+		align-items:center;
+		justify-content:space-between;
+		padding:12px 0;
+		}
+		
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:var(--muted);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(16,24,40,0.06)}
+    .logo svg{width:36px;height:36px}
+    h1.app-title{font-size:1.25rem;margin:0}
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:var(--accent-dark);border:1px solid rgba(32,38,48,0.06)}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;padding:28px 12px}
+    .hero-card{background:var(--card);padding:28px;border-radius:14px;box-shadow:0 10px 30px rgba(16,24,40,0.06)}
+    .hero h2{margin:0 0 10px;font-size:1.6rem}
+    .hero p.lead{margin:0 0 18px;color:#354152}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .how{margin-top:20px}
+
+    .highlights{display:flex;gap:12px;margin-top:18px}
+    .feature{flex:1;background:linear-gradient(180deg,#fff,#fbfbff);padding:12px;border-radius:10px;border:1px solid rgba(16,24,40,0.03)}
+    .feature h4{margin:4px 0}
+    .feature p{margin:0;color:#646f7a;font-size:0.95rem}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+    .card{background:var(--card);padding:12px;border-radius:12px;min-height:96px;border:1px solid rgba(16,24,40,0.03)}
+
+    footer{margin-top:28px;padding:18px 12px;color:#56606a;font-size:0.95rem;display:flex;justify-content:space-between;flex-wrap:wrap}
+
+    .form-wrap{background:var(--card);padding:18px;border-radius:12px;max-width:720px;margin:18px auto;box-shadow:0 8px 24px rgba(16,24,40,0.06)}
+    label{display:block;font-weight:600;margin-bottom:8px}
+    .input, textarea, select{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(16,24,40,0.08);font-size:1rem}
+    textarea{min-height:140px;resize:vertical}
+    .row{display:flex;gap:12px}
+    .half{flex:1}
+    .muted{color:#6b7785;font-size:0.95rem}
+    .file-preview{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+    .file-preview img{max-width:120px;border-radius:8px;border:1px solid rgba(16,24,40,0.06)}
+
+    .confirm{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px;text-align:center}
+    .check{width:96px;height:96px;border-radius:999px;background:linear-gradient(180deg,var(--success),#1f8a44);display:flex;align-items:center;justify-content:center;color:white;font-size:48px;margin-bottom:18px}
+
+    .accordion{max-width:900px;margin:18px auto}
+    .acc-item{background:var(--card);border-radius:10px;padding:12px;margin-bottom:8px;border:1px solid rgba(16,24,40,0.03)}
+    .acc-trigger{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+    .acc-body{max-height:0;overflow:hidden;transition:all .28s ease;padding-top:0}
+    .acc-body.open{max-height:200px;padding-top:12px}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:600px){
+      .container{padding:8px}
+      header{gap:8px}
+      .logo{width:48px;height:48px}
+      .hero{padding:14px}
+      .grid{grid-template-columns:1fr}
+      .btn{padding:10px 12px}
+      .form-wrap{margin:12px}
+    }
+
+    .fade-in{animation:fadeIn .6s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
